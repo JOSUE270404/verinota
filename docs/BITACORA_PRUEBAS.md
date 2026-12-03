@@ -253,8 +253,10 @@ Despliegue con la CLI de Vercel desde la cuenta de Josué (proyecto `verinota`, 
 
 | Perfil | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| Celular | **100** | 100 | 100 | 100 | 1.0 s | 1.0 s | 0 ms | 0 |
-| Escritorio | **100** | 100 | 100 | 100 | 0.3 s | 0.3 s | 0 ms | 0 |
+| Celular | **100** | 100 | 100 | 100 | 1.3 s | 1.3 s | 0 ms | 0.016 |
+| Escritorio | **97** | 100 | 100 | 100 | 0.9 s | 0.9 s | 0 ms | 0.012 |
+
+Medición del 3 de diciembre de 2026, ya con el rediseño (sección 8). Antes del rediseño, con las fuentes del sistema, fue 100 en ambos perfiles (FCP 1.0 s en celular y 0.3 s en escritorio). Lo que todavía bloquea el primer pintado es la hoja de estilos propia (29 KB).
 
 Capturas: `docs/capturas/lighthouse-produccion-movil.png` y `lighthouse-produccion-escritorio.png`.
 
@@ -265,3 +267,10 @@ Capturas: `docs/capturas/lighthouse-produccion-movil.png` y `lighthouse-producci
 | 11 | `npx vercel login` en PowerShell | `No se puede cargar el archivo ...npx.ps1 porque la ejecución de scripts está deshabilitada` | Política de ejecución de PowerShell del equipo | Usar `npx.cmd` (sin cambiar la política de seguridad) | Resuelto |
 | 12 | `vercel link` | `Failed to connect JOSUE270404/verinota to project` | La app de Vercel en GitHub no tiene acceso al repositorio | Se desplegó con la CLI. La conexión automática (deploy en cada push) queda opcional: hay que dar acceso a la app de Vercel en GitHub | Pendiente (opcional) |
 | 13 | `vercel link` | Creó `.env.local` con un `VERCEL_OIDC_TOKEN` | Comportamiento normal de la CLI | Está en `.gitignore` (no se sube a GitHub) y `.vercelignore` evita que se suba en el despliegue; responde 404 en producción | Resuelto |
+| 14 | Lighthouse en producción después del rediseño | Performance bajó a 96 (celular) y 82 (escritorio); FCP de 2.3 s y 1.8 s | La hoja de Google Fonts se cargaba con un `<link rel="stylesheet">` normal, que bloquea el primer pintado hasta que responde otro servidor | Cargarla con `rel="preload"` y cambiarla a hoja de estilos al terminar (`onload`), más un `<noscript>` de respaldo. Después: 100 en celular (FCP 1.3 s) y 97 en escritorio (FCP 0.9 s) | Resuelto |
+
+## 8. Rediseño y consultas de ejemplo
+
+- **Diseño "mesa de verificación":** riel lateral color tinta, fondo tipo papel, marcador amarillo como acento y tipografías Bricolage Grotesque (títulos), Public Sans (texto) e IBM Plex Mono (rótulos y cifras). El inicio muestra el caso de prueba 4 ya analizado y la escala real de decisión (cortes 0.38 y 0.62). No se cambió ningún id que usen `main.js` o las pruebas.
+- **Historial con 5 consultas de ejemplo:** la primera vez que se abre la app se cargan 5 análisis reales del modelo (casos 1, 3, 5, 6 y 7: 2 confiables, 2 falsas y 1 que requiere verificación), marcados con la etiqueta *Ejemplo*. Se generan con `node tests/generar-historial-ejemplo.mjs`, que analiza cada muestra en Chrome y guarda lo que la app escribió; solo se fijan el id y la fecha. El archivo (33 KB) solo se descarga si el navegador nunca ha tenido historial, y "Borrar todo" deja una lista vacía para que no vuelvan a aparecer.
+- **Verificado:** "Ver de nuevo" abre el ejemplo con su texto resaltado (14 marcas en el caso 6); después de "Borrar todo" y recargar, el historial queda vacío. 45 pruebas unitarias en verde, 14/14 casos funcionales en local y 12/12 en producción, sin errores de consola. Las capturas `caso-XX.png` y `prod-caso-XX.png` se regeneraron con el diseño nuevo.
