@@ -1,0 +1,13 @@
+{
+  "caso": 7,
+  "tipo": "Texto incompleto (2 frases)",
+  "esperado": [
+    "bloqueo",
+    "verificar+aviso"
+  ],
+  "fuente": {
+    "medio": "Redactado para la prueba"
+  },
+  "titulo": "",
+  "texto": "Dicen que a partir del próximo mes van a cambiar las reglas para todos los que tengan cuenta en el banco. Hay que ir a actualizar los datos antes de que sea tarde."
+}

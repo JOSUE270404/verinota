@@ -1,0 +1,13 @@
+{
+  "caso": 4,
+  "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+  "esperado": [
+    "falsa",
+    "verificar"
+  ],
+  "fuente": {
+    "medio": "Redactada para VeriNota; no es una noticia real"
+  },
+  "titulo": "¡¡ALERTA MÁXIMA!! LO QUE NO QUIEREN QUE SEPAS DEL NUEVO BILLETE",
+  "texto": "No lo vas a creer. Un empleado que trabajó en el banco reveló que los nuevos billetes traen un chip escondido para rastrear a todas las personas y saber en qué gastan su dinero. Los medios no dicen nada porque están comprados. Dicen que si metes el billete al microondas diez segundos el chip se quema y ya no te pueden espiar, es 100% real y miles ya lo hicieron. El gobierno nos ocultan todo para tenernos controlados y la gente sigue dormida. Compártelo con todos tus contactos antes de que lo borren, tus familiares tienen derecho a saber la verdad. ¡¡Reenvía este mensaje a tus grupos, mañana puede ser demasiado tarde!!"
+}

@@ -1,0 +1,17 @@
+{
+  "caso": 10,
+  "tipo": "Campo vacío / solo espacios / solo saltos de línea",
+  "esperado": [
+    "bloqueado"
+  ],
+  "fuente": {
+    "medio": "—"
+  },
+  "titulo": "",
+  "variantes": [
+    "",
+    "        ",
+    "\n\n\n\n",
+    " \t \n \t "
+  ]
+}

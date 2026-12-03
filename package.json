@@ -1,0 +1,21 @@
+{
+  "name": "verinota",
+  "version": "1.0.0",
+  "description": "VeriNota: analizador inteligente de noticias en español con TensorFlow.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "train": "node training/train.mjs && node training/quantize.mjs",
+    "quantize": "node training/quantize.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:funcional": "node tests/funcionales.mjs",
+    "start": "npx serve public"
+  },
+  "author": "Josué",
+  "license": "MIT",
+  "devDependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "puppeteer-core": "^26.0.0",
+    "xlsx": "^0.18.5"
+  }
+}

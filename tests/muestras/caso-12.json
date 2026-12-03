@@ -1,0 +1,11 @@
+{
+  "caso": 12,
+  "tipo": "El mismo texto dos veces",
+  "esperado": [
+    "segunda vez desde caché"
+  ],
+  "fuente": {
+    "medio": "Usa la muestra 1"
+  },
+  "usaCaso": 1
+}

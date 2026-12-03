@@ -1,0 +1,13 @@
+{
+  "caso": 6,
+  "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+  "esperado": [
+    "falsa",
+    "verificar"
+  ],
+  "fuente": {
+    "medio": "Redactada para VeriNota; no es una noticia real"
+  },
+  "titulo": "¡ATENCIÓN! Mañana cortan el internet en todo el país",
+  "texto": "Me lo pasaron en el grupo de la familia y dicen que es oficial. A partir de mañana van a cortar el internet en todo el país durante una semana por una tormenta solar muy peligrosa que nadie habla de esto. Dicen que los celulares pueden explotar si los dejas prendidos y que hay que desconectar todo. Es aterrador lo que está pasando y los medios no quieren que la gente se entere para que no haya pánico. Hazlo viral y reenvía a todos tus contactos, avisa a tu familia, a tus vecinos y a tus amigos, ¡¡no te quedes callado!!"
+}

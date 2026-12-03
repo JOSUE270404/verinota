@@ -1,0 +1,11 @@
+{
+  "caso": 13,
+  "tipo": "Analizar mientras el modelo sigue cargando",
+  "esperado": [
+    "botón desactivado con \"Cargando modelo…\""
+  ],
+  "fuente": {
+    "medio": "Usa la muestra 1; la descarga de weights.bin se retrasa 4 s"
+  },
+  "usaCaso": 1
+}

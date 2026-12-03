@@ -1,0 +1,13 @@
+{
+  "caso": 9,
+  "tipo": "Caracteres especiales",
+  "esperado": [
+    "sin XSS",
+    "análisis normal"
+  ],
+  "fuente": {
+    "medio": "Redactado para la prueba"
+  },
+  "titulo": "Prueba <b>de</b> caracteres ©®™",
+  "texto": "<script>window.__xss = 1</script><img src=x onerror=\"window.__xss = 2\"> El ayuntamiento informó que el parque de la colonia Ñuñoa será renovado 😱🔥 con una inversión de 2 millones de pesos ©®™, según el comunicado publicado el lunes 3 de marzo de 2025. La obra incluye juegos, iluminación, áreas verdes y una pista para bicicletas, y durará cuatro meses. Los vecinos podrán dar su opinión en una consulta que se hará en la plaza principal los próximos sábados. ñÑáü ¿Qué opinas? ¡Participa!"
+}

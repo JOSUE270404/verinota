@@ -1,0 +1,17 @@
+{
+  "caso": 1,
+  "tipo": "Noticia verdadera de un medio real",
+  "esperado": [
+    "confiable",
+    "verificar"
+  ],
+  "fuente": {
+    "medio": "La Republica",
+    "tema": "Sociedad",
+    "enlace": "https://www.larepublica.co/economia/el-censo-poblacional-2018-tendra-un-costo-de-350000-millones-2586598#:~:text=El%20censo%20poblacional%202018%20tendr%C3%A1%20un%20costo%20de%20%24350.000%20millones,-lunes%2C%208%20de&text=La%20primera%20fase%20del%20censo,las%20encuestas%20puerta%20a%20puerta.&text=Este%20martes%209%20de%20enero,Poblaci%C3%B3n%20y%20Vivienda%20de%202018.",
+    "corpus": "Spanish Fake News Corpus v2.0 (test.xlsx), Posadas-Durán et al., CC BY 4.0",
+    "idCorpus": 5
+  },
+  "titulo": "El censo poblacional 2018 tendrá un costo de $350.000 millones",
+  "texto": "La primera fase del censo será virtual y solo hasta abril próximo iniciarán las encuestas puerta a puerta. Este martes 9 de enero iniciará la primera etapa correspondiente a la recolección de información del Censo Nacional de Población y Vivienda de 2018.\r\n\r\nLa inversión para la realización del Censo es de 350.000 millones de pesos, con vigencias futuras del 2016 y 2017, informó este lunes festivo Caracol Radio.\r\n\r\nLa primera fase del proceso será virtual y solo hasta abril próximo iniciará la etapa en la que se realizarán las encuestas puerta a puerta y persona a persona en todo el territorio nacional, proceso que finalizará en junio.\r\n\r\nSegún Mauricio Perfetti, director del Departamento Administrativo Nacional de Estadística (Dane), los funcionarios del Estado deberán participar obligatoriamente en esta etapa virtual, mientras que las demás personas podrán optar por esta alternativa voluntariamente.\r\n\r\nLos primeros departamentos y ciudades en ser censados presencialmente serán los que albergan cerca de 60% de la población de Colombia.\r\n\r\nCabe recordar que con dos días de anterioridad aproximadamente se notificará la fecha del censo, para que quien vaya a atender al encuestador pueda ajustar su horario de trabajo y preparar la información de cada integrante del hogar. Se debe tener en la cuenta que dicha persona debe ser mayor de 18 años.\r\n\r\nAdemás, si por motivos de fuerza mayor el día de la visita no hay nadie en el hogar, el censista reprogramará la visita para el día siguiente. El intento del censo se hará máximo dos veces adicionales a la primera.\r\n\r\nEn caso de que no se atiendan las visitas y tampoco se haya realizado el eCenso, tras una investigación, el Dane podrá imponer las multas correspondientes."
+}

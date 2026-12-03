@@ -1,0 +1,12 @@
+{
+  "caso": 11,
+  "tipo": "Texto en inglés",
+  "esperado": [
+    "vocabulario insuficiente"
+  ],
+  "fuente": {
+    "medio": "Redactado para la prueba"
+  },
+  "titulo": "City opens new public library",
+  "texto": "The city council announced on Tuesday that the new public library will open next spring after three years of construction. The building offers free classes for adults, a computer lab with forty machines, a quiet study floor and a large reading room for children and families. Officials said the project cost twelve million dollars and was paid with state and federal funds. Residents can apply for a library card online or in person starting next month."
+}

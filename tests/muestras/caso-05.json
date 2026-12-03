@@ -1,0 +1,13 @@
+{
+  "caso": 5,
+  "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+  "esperado": [
+    "falsa",
+    "verificar"
+  ],
+  "fuente": {
+    "medio": "Redactada para VeriNota; no es una noticia real"
+  },
+  "titulo": "URGENTE: cura milagrosa contra la diabetes que los doctores odian",
+  "texto": "Impactante descubrimiento: una abuelita encontró la cura definitiva para la diabetes con solo hervir hojas de guayaba con canela y tomarlo en ayunas durante tres días. Los doctores y las farmacéuticas están furiosos porque se les acaba el negocio y por eso nadie te lo dice. Miles de personas ya dejaron sus medicinas y se sienten mejor que nunca, es increíble. No dejes que te sigan engañando, la verdad oculta por fin salió a la luz. Difúndelo, compártelo y pásalo a todos los que tengan algún familiar enfermo, que todos se enteren antes de que lo eliminen de internet!!!"
+}

@@ -1,0 +1,17 @@
+{
+  "caso": 2,
+  "tipo": "Noticia verdadera de un medio real",
+  "esperado": [
+    "confiable",
+    "verificar"
+  ],
+  "fuente": {
+    "medio": "Ministerio de Salud",
+    "tema": "Covid-19",
+    "enlace": "https://www.minsalud.gov.co/Paginas/Con-1356-vacunas-Norte-de-Santander-inicio-inmunizacion-contra-el-covid-19.aspx",
+    "corpus": "Spanish Fake News Corpus v2.0 (test.xlsx), Posadas-Durán et al., CC BY 4.0",
+    "idCorpus": 10
+  },
+  "titulo": "Con 1.356 vacunas, Norte de Santander inició inmunización contra el covid-19",
+  "texto": "Cúcuta (Norte de Santander), 19 de febrero de 2021. – En el marco del inicio del Plan Nacional de Vacunación contra el Covid-19, la ciudad de Cúcuta aplicó hoy, 19 de febrero, la primera vacuna en la ESE Hospital Universitario Erasmo Meoz a la médica, Zulma Urbina.\r\n\r\nAl respecto, Germán Escobar Morales, jefe de Gabinete del Ministerio de Salud y Protección Social, indicó durante la jornada de inmunización, que se espera vacunar inicialmente a 336 profesionales de la salud y continuar con este proceso con las demás instituciones no sólo de la ciudad de Cúcuta sino del resto del departamento.\r\n\r\n\"Es de gran importancia que esta actividad de vacunación inicie en una institución tan icónica como es el Hospital Erasmo Meoz. Recordemos que la próxima semana llegarán otras 50 mil dosis del laboratorio Pfizer que seguirán estando destinadas a los profesionales de la salud de primera línea\", dijo en la intervención.\r\n\r\nA su turno, la trabajadora de la salud en la primera línea de atención al covid-19 del Hospital Erasmo Meoz, oriunda de Arboledas (Norte de Santander), madre de familia y especialista en cuidado intensivo, expresó sentirse afortunada luego de ser vacunada. \"Siento un compromiso mayor de seguir cuidándome. Invito también a los colegas médicos que van a ser priorizados y a la población mayor de 80 años próxima a vacunarse, a que sigan utilizando las medidas de bioseguridad como el tapabocas, el distanciamiento físico y el lavado de manos, que es la única manera de salir de esta pandemia\", indicó.\r\n\r\nAl respecto añadió Carlos Arturo Martínez, secretario de Salud de Norte de Santander que \"al iniciarse el proceso de vacunación en el departamento con los profesionales de la salud en la primera línea de atención, y con la garantía de las primeras 1.356 dosis, se empieza a cubrir a la población. De la misma manera a partir del 28 de febrero se estaría iniciando la inmunización a adultos mayores de 80 años\".\r\n\r\nEl Gobierno Nacional y el Ministerio de Salud y Protección Social siguen con el compromiso de la puesta en marcha del Plan Nacional de Vacunación contra el covid-19 para la inmunización de 35 millones de colombianos. El compromiso ahora es acudir a las citas y mantener las medidas de autocuidado para que juntos podamos avanzar."
+}

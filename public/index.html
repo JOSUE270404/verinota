@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriNota · Analizador inteligente de noticias</title>
+  <meta name="description" content="VeriNota analiza el texto de una noticia con una red neuronal en tu navegador y explica si tiene patrones de noticia falsa.">
+  <meta name="theme-color" content="#3949ab">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Aplica el tema guardado antes de pintar para evitar el destello.
+    try {
+      var t = localStorage.getItem('verinota:tema');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      document.documentElement.dataset.tema = t;
+    } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  </script>
+  <link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Sprite de íconos SVG (sin peticiones extra) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="var(--primario)"/>
+      <path d="M17 13h20l9 9v21a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z" fill="#fff"/>
+      <path d="M37 13v9h9" fill="#c5cae9"/>
+      <path d="M20 24h12M20 30h16M20 36h10" stroke="#9fa8da" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="41" cy="41" r="10" fill="var(--primario)" stroke="#fff" stroke-width="4"/>
+      <path d="M36.5 41l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M48.5 48.5l5.5 5.5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-analizar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M8 11h6M11 8v6"/></symbol>
+    <symbol id="i-historial" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-acerca" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-confiable" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-falsa" viewBox="0 0 24 24"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17v.5"/></symbol>
+    <symbol id="i-verificar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9M12 17v.5"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-recargar" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3v5.5h-5.5"/></symbol>
+    <symbol id="i-ver" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pegar" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></symbol>
+    <symbol id="i-limpiar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <!-- Cabecera solo para celular -->
+  <header class="cabecera-movil">
+    <a class="marca" href="#inicio"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>VeriNota</span></a>
+    <button class="btn-tema boton-icono" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+      <svg class="icono icono-luna" aria-hidden="true"><use href="#i-luna"/></svg>
+      <svg class="icono icono-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+    </button>
+  </header>
+
+  <div class="app">
+    <nav class="barra" aria-label="Navegación principal">
+      <a class="marca" href="#inicio"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>VeriNota</span></a>
+      <ul class="menu-nav">
+        <li><a href="#inicio" data-ruta="inicio"><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg><span>Inicio</span></a></li>
+        <li><a href="#analizar" data-ruta="analizar"><svg class="icono" aria-hidden="true"><use href="#i-analizar"/></svg><span>Analizar</span></a></li>
+        <li><a href="#historial" data-ruta="historial"><svg class="icono" aria-hidden="true"><use href="#i-historial"/></svg><span>Historial</span></a></li>
+        <li><a href="#acerca" data-ruta="acerca"><svg class="icono" aria-hidden="true"><use href="#i-acerca"/></svg><span>Acerca de</span></a></li>
+      </ul>
+      <div class="pie-barra">
+        <p class="estado-modelo" data-estado="cargando" role="status">
+          <span class="punto" aria-hidden="true"></span><span class="estado-texto">Cargando modelo…</span>
+        </p>
+        <button class="btn-tema boton boton-secundario" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="icono icono-luna" aria-hidden="true"><use href="#i-luna"/></svg>
+          <svg class="icono icono-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+          <span class="solo-oscuro">Modo claro</span><span class="solo-claro">Modo oscuro</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="contenido" tabindex="-1">
+      <!-- ============ INICIO ============ -->
+      <section class="vista" data-vista="inicio" aria-labelledby="t-inicio">
+        <div class="hero">
+          <svg class="logo-grande" aria-hidden="true"><use href="#i-logo"/></svg>
+          <h1 id="t-inicio" tabindex="-1">VeriNota</h1>
+          <p class="lema">Pega una noticia y una red neuronal te dice, en segundos, si su redacción se parece a la de las noticias falsas, y <strong>por qué</strong>.</p>
+          <a class="boton boton-primario boton-grande" href="#analizar">
+            <svg class="icono" aria-hidden="true"><use href="#i-analizar"/></svg>Analizar una noticia
+          </a>
+          <p class="nota-privacidad">Todo se procesa en tu navegador: el texto no se envía a ningún servidor.</p>
+        </div>
+
+        <h2>Tres posibles resultados</h2>
+        <ul class="tarjetas-categorias">
+          <li class="tarjeta cat-confiable">
+            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-confiable"/></svg>
+            <h3>Posiblemente confiable</h3>
+            <p>La redacción se parece a la de las noticias verdaderas: cita fuentes, da datos y usa un tono neutral.</p>
+          </li>
+          <li class="tarjeta cat-verificar">
+            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-verificar"/></svg>
+            <h3>Requiere verificación</h3>
+            <p>No hay señales claras en ningún sentido, o el texto es muy corto. Contrástalo con otras fuentes.</p>
+          </li>
+          <li class="tarjeta cat-falsa">
+            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-falsa"/></svg>
+            <h3>Posiblemente falsa</h3>
+            <p>Tiene patrones típicos de desinformación: tono alarmista, sin fuentes o pide que la compartas.</p>
+          </li>
+        </ul>
+
+        <h2>¿Cómo funciona?</h2>
+        <ol class="pasos">
+          <li><span class="num" aria-hidden="true">1</span><div><h3>Pegas el texto</h3><p>El título (opcional) y el cuerpo de la noticia. Mientras más completo, mejor.</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><h3>La red neuronal lo lee</h3><p>Un modelo con capa de Embedding, entrenado con noticias en español, estima la probabilidad de que tenga patrones de noticia falsa.</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><h3>Te explica el porqué</h3><p>Resalta las palabras que más influyeron y los indicadores de redacción detectados.</p></div></li>
+        </ol>
+      </section>
+
+      <!-- ============ ANALIZAR ============ -->
+      <section class="vista" data-vista="analizar" aria-labelledby="t-analizar" hidden>
+        <h1 id="t-analizar" tabindex="-1">Analizar una noticia</h1>
+        <form id="form-analisis" class="tarjeta formulario" novalidate>
+          <div class="campo">
+            <label for="titulo">Título <span class="opcional">(opcional)</span></label>
+            <input id="titulo" name="titulo" type="text" maxlength="300" autocomplete="off" placeholder="Ej. Anuncian cambios en el transporte público">
+          </div>
+          <div class="campo">
+            <label for="texto">Texto de la noticia</label>
+            <textarea id="texto" name="texto" rows="10" maxlength="25000" placeholder="Pega aquí el cuerpo de la noticia…" aria-describedby="contador mensaje-entrada"></textarea>
+            <div id="contador" class="contador">
+              <div class="progreso" aria-hidden="true"><div class="progreso-barra"></div></div>
+              <p><span id="cuenta-palabras">0 palabras</span> · mínimo recomendado: 50 · <span id="cuenta-caracteres">0 / 25 000 caracteres</span></p>
+            </div>
+          </div>
+          <p id="mensaje-entrada" class="mensaje" role="alert" hidden></p>
+          <div class="acciones">
+            <button id="btn-analizar" class="boton boton-primario" type="submit" disabled>
+              <svg class="icono" aria-hidden="true"><use href="#i-analizar"/></svg><span class="etiqueta-boton">Cargando modelo…</span>
+            </button>
+            <button id="btn-limpiar" class="boton boton-secundario" type="button">
+              <svg class="icono" aria-hidden="true"><use href="#i-limpiar"/></svg>Limpiar
+            </button>
+            <details class="menu-ejemplos">
+              <summary class="boton boton-secundario"><svg class="icono" aria-hidden="true"><use href="#i-pegar"/></svg>Pegar ejemplo</summary>
+              <div class="menu-lista" role="group" aria-label="Ejemplos">
+                <button type="button" data-ejemplo="real">Noticia con estilo confiable</button>
+                <button type="button" data-ejemplo="falsa">Noticia con estilo falso</button>
+                <button type="button" data-ejemplo="incompleta">Texto incompleto</button>
+              </div>
+            </details>
+          </div>
+          <div class="estado-modelo-linea">
+            <p class="estado-modelo" data-estado="cargando" role="status">
+              <span class="punto" aria-hidden="true"></span><span class="estado-texto">Cargando modelo…</span>
+            </p>
+            <button id="btn-reintentar" class="boton boton-secundario boton-chico" type="button" hidden>
+              <svg class="icono" aria-hidden="true"><use href="#i-recargar"/></svg>Reintentar
+            </button>
+          </div>
+        </form>
+
+        <!-- ============ RESULTADOS ============ -->
+        <section id="resultado" class="resultado" aria-labelledby="t-resultado" hidden tabindex="-1">
+          <h2 id="t-resultado" class="solo-lectores">Resultado del análisis</h2>
+          <div class="tarjeta tarjeta-categoria">
+            <div class="cat-encabezado">
+              <svg class="icono icono-cat" aria-hidden="true"><use id="res-icono" href="#i-verificar"/></svg>
+              <div>
+                <p class="cat-etiqueta" id="res-categoria"></p>
+                <p class="cat-detalle"><span id="res-confianza" class="chip"></span> <span id="res-cache" class="chip chip-neutral" hidden></span></p>
+              </div>
+            </div>
+            <figure class="medidor" aria-labelledby="res-medidor-texto">
+              <svg viewBox="0 0 120 70" aria-hidden="true">
+                <path class="medidor-fondo" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+                <path id="res-medidor-arco" class="medidor-valor" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" stroke-dasharray="0 100"/>
+              </svg>
+              <figcaption id="res-medidor-texto"><strong id="res-porcentaje">0 %</strong><span>probabilidad de patrones de noticia falsa</span></figcaption>
+            </figure>
+          </div>
+
+          <ul id="res-avisos" class="avisos"></ul>
+
+          <div class="tarjeta">
+            <h3>Explicación</h3>
+            <p id="res-explicacion" class="explicacion"></p>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Palabras que más influyeron</h3>
+            <p class="leyenda">
+              <span class="muestra muestra-falsa"></span> empuja hacia <em>falsa</em>
+              <span class="muestra muestra-confiable"></span> empuja hacia <em>confiable</em>
+            </p>
+            <div class="columnas-influyentes">
+              <div><h4>Hacia falsa</h4><ol id="res-inf-falsa" class="lista-influyentes"></ol></div>
+              <div><h4>Hacia confiable</h4><ol id="res-inf-confiable" class="lista-influyentes"></ol></div>
+            </div>
+            <details class="texto-resaltado-caja" open>
+              <summary>Ver el texto resaltado</summary>
+              <div id="res-texto" class="texto-resaltado"></div>
+            </details>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Indicadores de redacción</h3>
+            <ul id="res-indicadores" class="lista-indicadores"></ul>
+          </div>
+
+          <div class="pie-resultado">
+            <p id="res-tiempos" class="tiempos"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span></span></p>
+            <button id="btn-copiar" class="boton boton-secundario" type="button">
+              <svg class="icono" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar resultado</span>
+            </button>
+          </div>
+          <p class="descargo">VeriNota detecta patrones de redacción; <strong>no verifica hechos</strong>. Contrasta siempre con medios confiables y verificadores.</p>
+        </section>
+      </section>
+
+      <!-- ============ HISTORIAL ============ -->
+      <section class="vista" data-vista="historial" aria-labelledby="t-historial" hidden>
+        <h1 id="t-historial" tabindex="-1">Historial</h1>
+        <p class="subtitulo">Tus últimas 15 consultas, guardadas solo en este navegador.</p>
+        <div class="barra-herramientas">
+          <div class="campo campo-en-linea">
+            <label for="filtro">Mostrar</label>
+            <select id="filtro">
+              <option value="todas">Todas</option>
+              <option value="falsa">Posiblemente falsa</option>
+              <option value="verificar">Requiere verificación</option>
+              <option value="confiable">Posiblemente confiable</option>
+            </select>
+          </div>
+          <div class="acciones">
+            <button id="btn-exportar" class="boton boton-secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-descargar"/></svg>Exportar JSON</button>
+            <button id="btn-borrar" class="boton boton-peligro" type="button"><svg class="icono" aria-hidden="true"><use href="#i-borrar"/></svg>Borrar todo</button>
+          </div>
+        </div>
+        <div id="confirmar-borrado" class="tarjeta confirmacion" role="alertdialog" aria-labelledby="t-confirmar" aria-describedby="d-confirmar" hidden>
+          <h2 id="t-confirmar">¿Borrar todo el historial?</h2>
+          <p id="d-confirmar">Se eliminarán <strong id="n-borrar">0</strong> consultas de este navegador. No se puede deshacer.</p>
+          <div class="acciones">
+            <button id="btn-confirmar-borrar" class="boton boton-peligro" type="button">Sí, borrar todo</button>
+            <button id="btn-cancelar-borrar" class="boton boton-secundario" type="button">Cancelar</button>
+          </div>
+        </div>
+        <p id="historial-estado" class="mensaje mensaje-info" role="status" hidden></p>
+        <ul id="lista-historial" class="lista-historial"></ul>
+        <div id="historial-vacio" class="vacio" hidden>
+          <svg class="icono" aria-hidden="true"><use href="#i-historial"/></svg>
+          <p id="historial-vacio-texto">Todavía no has analizado ninguna noticia.</p>
+          <a class="boton boton-primario" href="#analizar">Analizar una noticia</a>
+        </div>
+      </section>
+
+      <!-- ============ ACERCA DE ============ -->
+      <section class="vista" data-vista="acerca" aria-labelledby="t-acerca" hidden>
+        <h1 id="t-acerca" tabindex="-1">Acerca de VeriNota</h1>
+
+        <div class="tarjeta">
+          <h2>Arquitectura del modelo</h2>
+          <svg class="diagrama" viewBox="0 0 760 210" role="img" aria-labelledby="diag-titulo diag-desc">
+            <title id="diag-titulo">Diagrama del modelo</title>
+            <desc id="diag-desc">El texto pasa por el tokenizador, una capa Embedding, un promedio global, una capa densa con ReLU, Dropout y una salida sigmoide que da la probabilidad. Esa probabilidad se combina con los indicadores de redacción para decidir la categoría.</desc>
+            <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-flecha"/></marker></defs>
+            <g class="d-caja"><rect x="5" y="20" width="95" height="56" rx="8"/><text x="52" y="44">Texto</text><text x="52" y="62" class="d-sub">título + cuerpo</text></g>
+            <g class="d-caja"><rect x="125" y="20" width="110" height="56" rx="8"/><text x="180" y="44">Tokenizador</text><text x="180" y="62" class="d-sub" data-meta="maxlen">400 ids</text></g>
+            <g class="d-caja d-capa"><rect x="260" y="20" width="110" height="56" rx="8"/><text x="315" y="44">Embedding</text><text x="315" y="62" class="d-sub" data-meta="embedding">4000 × 32</text></g>
+            <g class="d-caja d-capa"><rect x="395" y="20" width="110" height="56" rx="8"/><text x="450" y="44">Promedio</text><text x="450" y="62" class="d-sub">GlobalAvgPool1D</text></g>
+            <g class="d-caja d-capa"><rect x="530" y="20" width="100" height="56" rx="8"/><text x="580" y="44">Dense 16</text><text x="580" y="62" class="d-sub">ReLU + Dropout</text></g>
+            <g class="d-caja d-capa"><rect x="655" y="20" width="100" height="56" rx="8"/><text x="705" y="44">Sigmoide</text><text x="705" y="62" class="d-sub">p(falsa)</text></g>
+            <g class="d-caja d-regla"><rect x="260" y="130" width="245" height="56" rx="8"/><text x="382" y="154">Indicadores de redacción</text><text x="382" y="172" class="d-sub">mayúsculas, fuentes, datos…</text></g>
+            <g class="d-caja d-decision"><rect x="580" y="130" width="175" height="56" rx="8"/><text x="667" y="154">Decisión</text><text x="667" y="172" class="d-sub">0.8·p + 0.2·riesgo</text></g>
+            <g class="d-linea">
+              <path d="M100 48H122" marker-end="url(#flecha)"/><path d="M235 48H257" marker-end="url(#flecha)"/>
+              <path d="M370 48H392" marker-end="url(#flecha)"/><path d="M505 48H527" marker-end="url(#flecha)"/>
+              <path d="M630 48H652" marker-end="url(#flecha)"/><path d="M705 76V127" marker-end="url(#flecha)"/>
+              <path d="M52 76V158H257" marker-end="url(#flecha)"/><path d="M505 158H577" marker-end="url(#flecha)"/>
+            </g>
+          </svg>
+          <p>Corre por completo en tu navegador con <strong>TensorFlow.js</strong>, dentro de un <strong>Web Worker</strong> para que la página nunca se congele. El modelo pesa alrededor de medio megabyte y se descarga una sola vez.</p>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Dataset</h2>
+          <p><strong>Spanish Fake News Corpus</strong> (Posadas-Durán et al.): noticias en español etiquetadas como verdaderas o falsas sobre ciencia, deporte, economía, educación, entretenimiento, política, salud, seguridad y sociedad.</p>
+          <ul class="lista-simple">
+            <li>Entrenamiento: 676 noticias (mitad falsas, mitad verdaderas).</li>
+            <li>Validación: 295 noticias.</li>
+            <li>Prueba: 572 noticias de otra colección (2020–2021, con temas de COVID-19 y publicaciones de redes sociales).</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Métricas reales del modelo</h2>
+          <p id="metricas-estado" class="subtitulo">Se leen de <code>tokenizer.json</code> cuando termina de cargar el modelo…</p>
+          <div class="tabla-scroll">
+            <table id="tabla-metricas" hidden>
+              <caption class="solo-lectores">Métricas de validación y prueba</caption>
+              <thead><tr><th scope="col">Conjunto</th><th scope="col">Exactitud</th><th scope="col">Precisión</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="matriz" class="matriz" hidden>
+            <h3>Matriz de confusión (prueba)</h3>
+            <div class="tabla-scroll">
+              <table>
+                <thead><tr><th scope="col"></th><th scope="col">Predicho falsa</th><th scope="col">Predicho confiable</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Real falsa</th><td data-m="ff" class="m-bien"></td><td data-m="fc" class="m-mal"></td></tr>
+                  <tr><th scope="row">Real confiable</th><td data-m="cf" class="m-mal"></td><td data-m="cc" class="m-bien"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>¿Cómo se genera la explicación?</h2>
+          <ol class="lista-simple">
+            <li><strong>Palabras influyentes (oclusión).</strong> Se toman hasta 40 palabras del texto y, para cada una, se vuelve a predecir como si esa palabra no existiera. Si la probabilidad baja, la palabra empujaba hacia "falsa"; si sube, hacia "confiable". Todas las variantes se calculan en un solo lote.</li>
+            <li><strong>Indicadores de redacción.</strong> Reglas que revisan mayúsculas, signos de exclamación, frases sensacionalistas, llamados a compartir, si cita fuentes y si incluye fechas, cifras o lugares.</li>
+            <li><strong>Decisión.</strong> 80 % la red neuronal y 20 % los indicadores. Si el texto tiene menos de 50 palabras, siempre se marca como "Requiere verificación".</li>
+          </ol>
+        </div>
+
+        <div class="tarjeta tarjeta-aviso">
+          <h2>Limitaciones</h2>
+          <p>VeriNota detecta <strong>patrones de redacción</strong> aprendidos de un corpus de unas mil noticias. <strong>No verifica hechos</strong> ni consulta fuentes en tiempo real; por eso los resultados dicen "posiblemente". Una noticia falsa bien redactada puede pasar como confiable, y una verdadera escrita con tono alarmista puede salir como falsa.</p>
+          <p>Contrasta siempre con medios confiables y verificadores como Verificado MX, El Sabueso de Animal Político o AFP Factual.</p>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Tecnologías</h2>
+          <ul class="chips">
+            <li class="chip chip-neutral">HTML, CSS y JavaScript (ES modules)</li>
+            <li class="chip chip-neutral">TensorFlow.js</li>
+            <li class="chip chip-neutral">Web Workers</li>
+            <li class="chip chip-neutral">localStorage</li>
+            <li class="chip chip-neutral">Node.js (entrenamiento y pruebas)</li>
+            <li class="chip chip-neutral">Vercel</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Autor</h2>
+          <p><strong>Josué</strong> · ITGAM · Desarrollo de Aplicaciones Web Inteligentes (DWB-2502).</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="aviso-flotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
