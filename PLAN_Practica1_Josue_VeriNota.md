@@ -273,10 +273,10 @@ Al reentrenar, cambiar la versión en la URL del modelo (`?v=2`) porque está ca
 5. Poner el enlace en el README y en la bitácora.
 
 ### Checklist fase 5
-- [ ] Repo en GitHub
-- [ ] URL pública en Vercel
-- [ ] Casos re-probados en producción
-- [ ] Enlace en el README
+- [x] Repo en GitHub (https://github.com/JOSUE270404/verinota)
+- [x] URL pública en Vercel (https://verinota.vercel.app)
+- [x] Casos re-probados en producción (12/12; los casos 13–14 requieren servidor local)
+- [x] Enlace en el README
 
 ---
 

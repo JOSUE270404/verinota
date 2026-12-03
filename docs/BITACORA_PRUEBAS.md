@@ -1,6 +1,8 @@
 # Bitácora de pruebas — VeriNota
 
 > Registro de pruebas de VeriNota: métricas del modelo, errores reales encontrados durante el desarrollo, rendimiento, pruebas funcionales y Lighthouse.
+>
+> **Producción:** https://verinota.vercel.app · **Repositorio:** https://github.com/JOSUE270404/verinota
 
 ## 1. Métricas del modelo (fase 1)
 
@@ -210,3 +212,56 @@ Los casos 4–6, 9 y 11 fueron redactados para la prueba (no son noticias reales
 - Casos 4–6: los Δ de las palabras influyentes son pequeños (0.4–0.7 pts) porque la probabilidad está saturada (≈95 %): quitar una sola palabra casi no la mueve. Es una limitación de la explicación por oclusión.
 - Que los casos 1–6 salgan bien no contradice la exactitud de 0.64 en test: son solo 6 textos, y las falsas tienen un estilo clickbait muy marcado.
 - En esta fase no apareció ningún error nuevo: los 14 casos pasaron en la primera corrida. Los errores reales de las fases anteriores están en la sección 2.
+
+## 7. Producción (fase 5)
+
+**URL pública:** https://verinota.vercel.app · **Repositorio:** https://github.com/JOSUE270404/verinota
+
+Despliegue con la CLI de Vercel desde la cuenta de Josué (proyecto `verinota`, producción, estado *Ready*).
+
+### 7.1 Verificación del despliegue
+
+| Prueba | Resultado |
+|---|---|
+| `/`, `/model/model.json?v=2`, `/model/weights.bin?v=2`, `/js/worker.js` | 200 (`weights.bin` = 128 545 bytes, igual al local) |
+| `/training/report.json`, `/.env.local`, `/README.md` | 404: no se publica nada fuera de `public/` (`.vercelignore`) |
+| Headers de `/model/*` | `Cache-Control: public, max-age=31536000, immutable` |
+| Headers de todas las rutas | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` |
+| Descarga del modelo | Aparece **una vez** por carga en Lighthouse (`model.json` 1 KiB, `tokenizer.json` 26 KiB, `weights.bin` 113 KiB). Después de cargar y después de recargar se sirve de la caché del navegador con **0 bytes transferidos** |
+| Backend en producción (Chrome) | `webgl`, autoprueba del lote OK (dif 0) |
+
+### 7.2 Casos re-probados en producción
+
+`URL=https://verinota.vercel.app npm run test:funcional` → **12/12 como se esperaba**, sin errores de consola. Capturas: `docs/capturas/prod-caso-XX.png`. Los casos 13 y 14 simulan un modelo lento o roto y necesitan el servidor local (pasaron en la fase 4).
+
+| # | Obtenido en producción | ¿OK? |
+|---|---|---|
+| 1 | confiable · 7 % · Confianza alta | ✔ |
+| 2 | confiable · 8 % · Confianza alta | ✔ |
+| 3 | confiable · 14 % · Confianza alta | ✔ |
+| 4 | falsa · 96 % · Confianza alta | ✔ |
+| 5 | falsa · 94 % · Confianza alta | ✔ |
+| 6 | falsa · 95 % · Confianza alta | ✔ |
+| 7 | verificar · aviso: El texto tiene menos de 50 palabras, así que el resultado siempre será "Requiere verificación". Agrega más contenido para un análisis más confiable. | ✔ |
+| 8 | confiable · aviso de truncado: sí · tareas largas: [] · 371 ms | ✔ |
+| 9 | confiable · __xss=0 · etiquetas inyectadas=0 · se muestra como texto=true | ✔ |
+| 10 | 4 variantes → "Pega el texto de una noticia para analizarla" | ✔ |
+| 11 | No se reconoce suficiente vocabulario en español para analizar este texto | ✔ |
+| 12 | Resultado en caché · "Resultado en caché · 0.4 ms (sin llamar al modelo)" · otro clic sin cambios: "Este texto ya fue analizado: el resultado está abajo." | ✔ |
+
+### 7.3 Lighthouse en producción
+
+| Perfil | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| Celular | **100** | 100 | 100 | 100 | 1.0 s | 1.0 s | 0 ms | 0 |
+| Escritorio | **100** | 100 | 100 | 100 | 0.3 s | 0.3 s | 0 ms | 0 |
+
+Capturas: `docs/capturas/lighthouse-produccion-movil.png` y `lighthouse-produccion-escritorio.png`.
+
+### 7.4 Incidencias del despliegue
+
+| # | Paso | Qué pasó | Causa | Solución | Estado |
+|---|---|---|---|---|---|
+| 11 | `npx vercel login` en PowerShell | `No se puede cargar el archivo ...npx.ps1 porque la ejecución de scripts está deshabilitada` | Política de ejecución de PowerShell del equipo | Usar `npx.cmd` (sin cambiar la política de seguridad) | Resuelto |
+| 12 | `vercel link` | `Failed to connect JOSUE270404/verinota to project` | La app de Vercel en GitHub no tiene acceso al repositorio | Se desplegó con la CLI. La conexión automática (deploy en cada push) queda opcional: hay que dar acceso a la app de Vercel en GitHub | Pendiente (opcional) |
+| 13 | `vercel link` | Creó `.env.local` con un `VERCEL_OIDC_TOKEN` | Comportamiento normal de la CLI | Está en `.gitignore` (no se sube a GitHub) y `.vercelignore` evita que se suba en el despliegue; responde 404 en producción | Resuelto |

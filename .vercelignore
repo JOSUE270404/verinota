@@ -1,0 +1,4 @@
+# Solo se sube lo que se publica: el sitio estático y su configuración.
+/*
+!public
+!vercel.json

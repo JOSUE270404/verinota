@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-03T06:08:06.574Z",
+  "base": "https://verinota.vercel.app",
+  "resultados": [
+    {
+      "caso": 1,
+      "tipo": "Noticia verdadera de un medio real",
+      "esperado": "confiable o verificar",
+      "obtenido": "confiable · 7 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-01.png",
+      "fuente": "La Republica",
+      "explicacion": "El modelo estima un 7 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'abril', 'virtual' y 'millones'. A su favor: incluye fechas, cifras o lugares concretos y tiene un tono neutral.",
+      "tiempos": "Predicción: 7 ms · Explicación: 9.1 ms · Total: 23.8 ms",
+      "resaltadas": 24
+    },
+    {
+      "caso": 2,
+      "tipo": "Noticia verdadera de un medio real",
+      "esperado": "confiable o verificar",
+      "obtenido": "confiable · 8 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-02.png",
+      "fuente": "Ministerio de Salud",
+      "explicacion": "El modelo estima un 8 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'santander', 'indicó' y 'primera'. A su favor: cita una fuente institucional, incluye fechas, cifras o lugares concretos y tiene un tono neutral.",
+      "tiempos": "Predicción: 4.1 ms · Explicación: 5.2 ms · Total: 17.6 ms",
+      "resaltadas": 26
+    },
+    {
+      "caso": 3,
+      "tipo": "Noticia verdadera de un medio real",
+      "esperado": "confiable o verificar",
+      "obtenido": "confiable · 14 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-03.png",
+      "fuente": "El Financiero",
+      "explicacion": "El modelo estima un 14 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'indicó', 'mil' y 'enero'. También se detectó: lenguaje sensacionalista (\"alerta máxima\"). A su favor: cita una fuente institucional e incluye fechas, cifras o lugares concretos.",
+      "tiempos": "Predicción: 4.9 ms · Explicación: 4.5 ms · Total: 13 ms",
+      "resaltadas": 23
+    },
+    {
+      "caso": 4,
+      "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+      "esperado": "falsa o verificar",
+      "obtenido": "falsa · 96 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-04.png",
+      "fuente": "Redactada para VeriNota; no es una noticia real",
+      "explicacion": "El modelo estima un 96 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'saber', 'alerta' y 'reveló'. También se detectó: uso excesivo de mayúsculas, signos de exclamación repetidos, lenguaje sensacionalista (\"alerta máxima\", \"lo que no quieren que sepas\"), pide compartir el mensaje y no cita ninguna fuente.",
+      "tiempos": "Predicción: 4.7 ms · Explicación: 4.4 ms · Total: 12.7 ms",
+      "resaltadas": 12
+    },
+    {
+      "caso": 5,
+      "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+      "esperado": "falsa o verificar",
+      "obtenido": "falsa · 94 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-05.png",
+      "fuente": "Redactada para VeriNota; no es una noticia real",
+      "explicacion": "El modelo estima un 94 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'nadie', 'sienten' y 'fin'. También se detectó: signos de exclamación repetidos, lenguaje sensacionalista (\"urgente\", \"milagrosa\"), pide compartir el mensaje, no cita ninguna fuente y no incluye datos verificables.",
+      "tiempos": "Predicción: 6.6 ms · Explicación: 4.8 ms · Total: 13.6 ms",
+      "resaltadas": 10
+    },
+    {
+      "caso": 6,
+      "tipo": "Noticia falsa con estilo clickbait (redactada para la prueba)",
+      "esperado": "falsa o verificar",
+      "obtenido": "falsa · 95 % · Confianza alta",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-06.png",
+      "fuente": "Redactada para VeriNota; no es una noticia real",
+      "explicacion": "El modelo estima un 95 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'mañana', 'nadie' y 'partir'. También se detectó: signos de exclamación repetidos, lenguaje sensacionalista (\"nadie habla de esto\", \"aterrador\"), pide compartir el mensaje, no cita ninguna fuente y no incluye datos verificables.",
+      "tiempos": "Predicción: 6.3 ms · Explicación: 6.7 ms · Total: 13.9 ms",
+      "resaltadas": 14
+    },
+    {
+      "caso": 7,
+      "tipo": "Texto incompleto (2 frases)",
+      "esperado": "bloqueo o verificar+aviso",
+      "obtenido": "verificar · aviso: El texto tiene menos de 50 palabras, así que el resultado siempre será \"Requiere verificación\". Agrega más contenido para un análisis más confiable.",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-07.png"
+    },
+    {
+      "caso": 8,
+      "tipo": "Texto demasiado extenso (más de 3000 palabras)",
+      "esperado": "aviso de truncado, sin congelar la UI",
+      "obtenido": "confiable · aviso de truncado: sí · tareas largas: [] · 371 ms",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-08.png"
+    },
+    {
+      "caso": 9,
+      "tipo": "Caracteres especiales",
+      "esperado": "sin XSS, análisis normal",
+      "obtenido": "confiable · __xss=0 · etiquetas inyectadas=0 · se muestra como texto=true",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-09.png"
+    },
+    {
+      "caso": 10,
+      "tipo": "Campo vacío / solo espacios / solo saltos de línea",
+      "esperado": "bloqueado",
+      "obtenido": "4 variantes → \"Pega el texto de una noticia para analizarla\"",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-10.png"
+    },
+    {
+      "caso": 11,
+      "tipo": "Texto en inglés",
+      "esperado": "vocabulario insuficiente",
+      "obtenido": "No se reconoce suficiente vocabulario en español para analizar este texto",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-11.png"
+    },
+    {
+      "caso": 12,
+      "tipo": "El mismo texto dos veces",
+      "esperado": "segunda vez desde caché",
+      "obtenido": "Resultado en caché · \"Resultado en caché · 0.4 ms (sin llamar al modelo)\" · otro clic sin cambios: \"Este texto ya fue analizado: el resultado está abajo.\"",
+      "ok": true,
+      "captura": "docs/capturas/prod-caso-12.png"
+    }
+  ],
+  "erroresConsola": []
+}

@@ -116,7 +116,8 @@ async function capturar(page, n, enfoque) {
     window.scrollBy(0, -12);
   }, enfoque);
   await esperar(250);
-  const archivo = path.join(CAPTURAS, `caso-${String(n).padStart(2, '0')}.png`);
+  const prefijo = URL_REMOTA ? 'prod-caso' : 'caso';
+  const archivo = path.join(CAPTURAS, `${prefijo}-${String(n).padStart(2, '0')}.png`);
   await page.screenshot({ path: archivo });
   return path.relative(ROOT, archivo).replaceAll('\\', '/');
 }
@@ -252,7 +253,7 @@ async function main() {
     server?.close();
   }
 
-  const salida = path.join(ROOT, 'tests', 'resultados-funcionales.json');
+  const salida = path.join(ROOT, 'tests', URL_REMOTA ? 'resultados-funcionales-produccion.json' : 'resultados-funcionales.json');
   fs.writeFileSync(salida, JSON.stringify({ fecha: new Date().toISOString(), base: URL_REMOTA || 'local', resultados, erroresConsola: resultados.erroresConsola }, null, 2));
   const fallas = resultados.filter((r) => !r.ok).length;
   console.log(`\n${resultados.length - fallas}/${resultados.length} casos como se esperaba · ${path.relative(ROOT, salida)}`);

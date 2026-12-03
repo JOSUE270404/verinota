@@ -1,6 +1,6 @@
 # VeriNota — analizador inteligente de noticias
 
-> **Demo en vivo:** _(se agrega al desplegar en Vercel)_
+> **Demo en vivo:** https://verinota.vercel.app  ·  **Repositorio:** https://github.com/JOSUE270404/verinota
 
 ## Introducción
 
@@ -110,9 +110,9 @@ Toda la evidencia (casos, errores reales con causa y solución, tiempos de antes
 
 ## Despliegue
 
-Sitio estático en Vercel. `vercel.json` publica la carpeta `public/`, activa URLs limpias, agrega `X-Content-Type-Options` y `Referrer-Policy`, y pone caché de un año (`immutable`) en `/model/*`.
+Publicado en **https://verinota.vercel.app**. Sitio estático en Vercel: `vercel.json` publica la carpeta `public/`, activa URLs limpias, agrega `X-Content-Type-Options` y `Referrer-Policy`, y pone caché de un año (`immutable`) en `/model/*`.
 
-Para desplegar: en vercel.com, **Add New → Project**, importar este repositorio, Framework **Other** y Output Directory `public`.
+Para desplegar desde la terminal: `npx vercel --prod` (en Windows con scripts bloqueados, `npx.cmd vercel --prod`). `.vercelignore` hace que solo se suban `public/` y `vercel.json`. También se puede importar el repositorio en vercel.com (**Add New → Project**, Framework **Other**, Output Directory `public`).
 
 ## Limitaciones
 
