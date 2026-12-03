@@ -2,7 +2,7 @@
 // El tema inicial se aplica antes con un script pequeño en <head> para evitar el destello.
 
 const CLAVE = 'verinota:tema';
-const COLORES = { claro: '#3949ab', oscuro: '#171e2d' };
+const COLORES = { claro: '#141b2d', oscuro: '#0a0d13' };
 
 export function temaActual() {
   return document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro';

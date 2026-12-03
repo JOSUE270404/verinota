@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-03T04:24:37.359Z",
+  "fecha": "2026-12-03T14:57:43.613Z",
   "base": "local",
   "resultados": [
     {
@@ -11,7 +11,7 @@
       "captura": "docs/capturas/caso-01.png",
       "fuente": "La Republica",
       "explicacion": "El modelo estima un 7 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'abril', 'virtual' y 'millones'. A su favor: incluye fechas, cifras o lugares concretos y tiene un tono neutral.",
-      "tiempos": "Predicción: 10.5 ms · Explicación: 15.3 ms · Total: 45.1 ms",
+      "tiempos": "Predicción: 5.4 ms · Explicación: 9.3 ms · Total: 23.8 ms",
       "resaltadas": 24
     },
     {
@@ -23,7 +23,7 @@
       "captura": "docs/capturas/caso-02.png",
       "fuente": "Ministerio de Salud",
       "explicacion": "El modelo estima un 8 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'santander', 'indicó' y 'primera'. A su favor: cita una fuente institucional, incluye fechas, cifras o lugares concretos y tiene un tono neutral.",
-      "tiempos": "Predicción: 12.6 ms · Explicación: 19.2 ms · Total: 50.6 ms",
+      "tiempos": "Predicción: 7.9 ms · Explicación: 9.7 ms · Total: 23.6 ms",
       "resaltadas": 26
     },
     {
@@ -35,7 +35,7 @@
       "captura": "docs/capturas/caso-03.png",
       "fuente": "El Financiero",
       "explicacion": "El modelo estima un 14 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'indicó', 'mil' y 'enero'. También se detectó: lenguaje sensacionalista (\"alerta máxima\"). A su favor: cita una fuente institucional e incluye fechas, cifras o lugares concretos.",
-      "tiempos": "Predicción: 13.8 ms · Explicación: 41.2 ms · Total: 58.1 ms",
+      "tiempos": "Predicción: 5.6 ms · Explicación: 4.3 ms · Total: 12.7 ms",
       "resaltadas": 23
     },
     {
@@ -47,7 +47,7 @@
       "captura": "docs/capturas/caso-04.png",
       "fuente": "Redactada para VeriNota; no es una noticia real",
       "explicacion": "El modelo estima un 96 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'saber', 'alerta' y 'reveló'. También se detectó: uso excesivo de mayúsculas, signos de exclamación repetidos, lenguaje sensacionalista (\"alerta máxima\", \"lo que no quieren que sepas\"), pide compartir el mensaje y no cita ninguna fuente.",
-      "tiempos": "Predicción: 12.3 ms · Explicación: 13 ms · Total: 27.7 ms",
+      "tiempos": "Predicción: 4.5 ms · Explicación: 4.2 ms · Total: 12.5 ms",
       "resaltadas": 12
     },
     {
@@ -59,7 +59,7 @@
       "captura": "docs/capturas/caso-05.png",
       "fuente": "Redactada para VeriNota; no es una noticia real",
       "explicacion": "El modelo estima un 94 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'nadie', 'sienten' y 'fin'. También se detectó: signos de exclamación repetidos, lenguaje sensacionalista (\"urgente\", \"milagrosa\"), pide compartir el mensaje, no cita ninguna fuente y no incluye datos verificables.",
-      "tiempos": "Predicción: 10.3 ms · Explicación: 10.5 ms · Total: 22.4 ms",
+      "tiempos": "Predicción: 4.9 ms · Explicación: 4.2 ms · Total: 12.3 ms",
       "resaltadas": 10
     },
     {
@@ -71,7 +71,7 @@
       "captura": "docs/capturas/caso-06.png",
       "fuente": "Redactada para VeriNota; no es una noticia real",
       "explicacion": "El modelo estima un 95 % de probabilidad de patrones de noticia falsa. Las palabras que más influyeron fueron 'mañana', 'nadie' y 'partir'. También se detectó: signos de exclamación repetidos, lenguaje sensacionalista (\"nadie habla de esto\", \"aterrador\"), pide compartir el mensaje, no cita ninguna fuente y no incluye datos verificables.",
-      "tiempos": "Predicción: 12.8 ms · Explicación: 8.9 ms · Total: 24.4 ms",
+      "tiempos": "Predicción: 4.7 ms · Explicación: 4.1 ms · Total: 12.4 ms",
       "resaltadas": 14
     },
     {
@@ -86,7 +86,7 @@
       "caso": 8,
       "tipo": "Texto demasiado extenso (más de 3000 palabras)",
       "esperado": "aviso de truncado, sin congelar la UI",
-      "obtenido": "confiable · aviso de truncado: sí · tareas largas: [50] · 419 ms",
+      "obtenido": "confiable · aviso de truncado: sí · tareas largas: [] · 371 ms",
       "ok": true,
       "captura": "docs/capturas/caso-08.png"
     },
@@ -118,7 +118,7 @@
       "caso": 12,
       "tipo": "El mismo texto dos veces",
       "esperado": "segunda vez desde caché",
-      "obtenido": "Resultado en caché · \"Resultado en caché · 1.3 ms (sin llamar al modelo)\" · otro clic sin cambios: \"Este texto ya fue analizado: el resultado está abajo.\"",
+      "obtenido": "Resultado en caché · \"Resultado en caché · 0.5 ms (sin llamar al modelo)\" · otro clic sin cambios: \"Este texto ya fue analizado: el resultado está abajo.\"",
       "ok": true,
       "captura": "docs/capturas/caso-12.png"
     },

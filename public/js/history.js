@@ -35,8 +35,20 @@ export function obtener(id) {
   return listar().find((e) => e.id === id) || null;
 }
 
+/** true si este navegador nunca ha tenido historial (ni siquiera uno borrado). */
+export function sinIniciar() {
+  try { return localStorage.getItem(CLAVE) === null; } catch { return false; }
+}
+
+/** Carga las consultas de ejemplo, solo si el historial nunca se ha usado. */
+export function sembrar(ejemplos) {
+  if (!sinIniciar()) return false;
+  return guardar(ejemplos.slice(0, MAX_ENTRADAS));
+}
+
+// Se guarda una lista vacía (no se quita la clave) para que los ejemplos no vuelvan a aparecer.
 export function borrarTodo() {
-  try { localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ }
+  guardar([]);
 }
 
 export function exportarJSON(lista = listar()) {

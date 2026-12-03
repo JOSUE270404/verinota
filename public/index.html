@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VeriNota · Analizador inteligente de noticias</title>
   <meta name="description" content="VeriNota analiza el texto de una noticia con una red neuronal en tu navegador y explica si tiene patrones de noticia falsa.">
-  <meta name="theme-color" content="#3949ab">
+  <meta name="theme-color" content="#141b2d">
   <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Aplica el tema guardado antes de pintar para evitar el destello.
@@ -87,45 +90,73 @@
       <!-- ============ INICIO ============ -->
       <section class="vista" data-vista="inicio" aria-labelledby="t-inicio">
         <div class="hero">
-          <svg class="logo-grande" aria-hidden="true"><use href="#i-logo"/></svg>
-          <h1 id="t-inicio" tabindex="-1">VeriNota</h1>
-          <p class="lema">Pega una noticia y una red neuronal te dice, en segundos, si su redacción se parece a la de las noticias falsas, y <strong>por qué</strong>.</p>
-          <a class="boton boton-primario boton-grande" href="#analizar">
-            <svg class="icono" aria-hidden="true"><use href="#i-analizar"/></svg>Analizar una noticia
-          </a>
-          <p class="nota-privacidad">Todo se procesa en tu navegador: el texto no se envía a ningún servidor.</p>
+          <div class="hero-texto">
+            <p class="eyebrow">Red neuronal · corre en tu navegador</p>
+            <h1 id="t-inicio" tabindex="-1">Antes de reenviarla, <span class="marcado">revisa cómo está escrita</span>.</h1>
+            <p class="lema">Pega una noticia y VeriNota te dice si su redacción se parece a la de las noticias falsas, y <strong>por qué</strong>: qué palabras pesaron y qué señales de alerta encontró.</p>
+            <div class="acciones">
+              <a class="boton boton-primario boton-grande" href="#analizar">
+                <svg class="icono" aria-hidden="true"><use href="#i-analizar"/></svg>Analizar una noticia
+              </a>
+              <a class="boton boton-secundario boton-grande" href="#acerca">Cómo funciona</a>
+            </div>
+            <p class="nota-privacidad"><svg class="icono" aria-hidden="true"><use href="#i-confiable"/></svg>El texto no sale de tu computadora: no se envía a ningún servidor.</p>
+          </div>
+
+          <figure class="muestra-analisis">
+            <figcaption class="eyebrow">Ejemplo · caso de prueba 4</figcaption>
+            <p class="muestra-titular">¡¡<mark class="r-falsa">ALERTA</mark> <mark class="r-confiable">MÁXIMA</mark>!! LO QUE NO QUIEREN QUE SEPAS DEL NUEVO BILLETE</p>
+            <p class="muestra-cuerpo">No lo vas a creer. Un empleado que <mark class="r-confiable">trabajó</mark> en el banco <mark class="r-falsa">reveló</mark> que los nuevos billetes traen un chip escondido para rastrear a todas las personas y <mark class="r-falsa">saber</mark> en qué gastan su dinero…</p>
+            <div class="muestra-dictamen cat-falsa">
+              <span class="eyebrow">Dictamen</span>
+              <strong>Posiblemente falsa</strong>
+              <span class="muestra-pct">96 %</span>
+            </div>
+          </figure>
         </div>
 
         <h2>Tres posibles resultados</h2>
-        <ul class="tarjetas-categorias">
-          <li class="tarjeta cat-confiable">
-            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-confiable"/></svg>
-            <h3>Posiblemente confiable</h3>
-            <p>La redacción se parece a la de las noticias verdaderas: cita fuentes, da datos y usa un tono neutral.</p>
-          </li>
-          <li class="tarjeta cat-verificar">
-            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-verificar"/></svg>
-            <h3>Requiere verificación</h3>
-            <p>No hay señales claras en ningún sentido, o el texto es muy corto. Contrástalo con otras fuentes.</p>
-          </li>
-          <li class="tarjeta cat-falsa">
-            <svg class="icono icono-cat" aria-hidden="true"><use href="#i-falsa"/></svg>
-            <h3>Posiblemente falsa</h3>
-            <p>Tiene patrones típicos de desinformación: tono alarmista, sin fuentes o pide que la compartas.</p>
-          </li>
-        </ul>
+        <p class="subtitulo">El puntaje combina la red neuronal (80 %) y los indicadores de redacción (20 %). Estos son los cortes:</p>
+        <div class="escala-bloque">
+          <div class="escala" aria-hidden="true">
+            <span class="tramo cat-confiable"></span><span class="tramo cat-verificar"></span><span class="tramo cat-falsa"></span>
+          </div>
+          <div class="escala-marcas" aria-hidden="true">
+            <span>0</span><span>0.38</span><span><span>0.62</span><span>1</span></span>
+          </div>
+          <ul class="tarjetas-categorias">
+            <li class="categoria cat-confiable">
+              <h3><svg class="icono" aria-hidden="true"><use href="#i-confiable"/></svg>Posiblemente confiable</h3>
+              <span class="rango">puntaje ≤ 0.38</span>
+              <p>La redacción se parece a la de las noticias verdaderas: cita fuentes, da datos y usa un tono neutral.</p>
+            </li>
+            <li class="categoria cat-verificar">
+              <h3><svg class="icono" aria-hidden="true"><use href="#i-verificar"/></svg>Requiere verificación</h3>
+              <span class="rango">entre 0.38 y 0.62, o menos de 50 palabras</span>
+              <p>No hay señales claras en ningún sentido, o el texto es muy corto. Contrástalo con otras fuentes.</p>
+            </li>
+            <li class="categoria cat-falsa">
+              <h3><svg class="icono" aria-hidden="true"><use href="#i-falsa"/></svg>Posiblemente falsa</h3>
+              <span class="rango">puntaje ≥ 0.62</span>
+              <p>Tiene patrones típicos de desinformación: tono alarmista, sin fuentes o pide que la compartas.</p>
+            </li>
+          </ul>
+        </div>
 
-        <h2>¿Cómo funciona?</h2>
+        <h2>Cómo funciona</h2>
         <ol class="pasos">
-          <li><span class="num" aria-hidden="true">1</span><div><h3>Pegas el texto</h3><p>El título (opcional) y el cuerpo de la noticia. Mientras más completo, mejor.</p></div></li>
-          <li><span class="num" aria-hidden="true">2</span><div><h3>La red neuronal lo lee</h3><p>Un modelo con capa de Embedding, entrenado con noticias en español, estima la probabilidad de que tenga patrones de noticia falsa.</p></div></li>
-          <li><span class="num" aria-hidden="true">3</span><div><h3>Te explica el porqué</h3><p>Resalta las palabras que más influyeron y los indicadores de redacción detectados.</p></div></li>
+          <li><span class="num" aria-hidden="true">PASO 1</span><h3>Pegas el texto</h3><p>El título (opcional) y el cuerpo de la noticia. Mientras más completo, mejor.</p></li>
+          <li><span class="num" aria-hidden="true">PASO 2</span><h3>La red neuronal lo lee</h3><p>Un modelo con capa de Embedding, entrenado con noticias en español, estima la probabilidad de que tenga patrones de noticia falsa.</p></li>
+          <li><span class="num" aria-hidden="true">PASO 3</span><h3>Te explica el porqué</h3><p>Resalta las palabras que más influyeron y los indicadores de redacción detectados.</p></li>
         </ol>
       </section>
 
       <!-- ============ ANALIZAR ============ -->
       <section class="vista" data-vista="analizar" aria-labelledby="t-analizar" hidden>
-        <h1 id="t-analizar" tabindex="-1">Analizar una noticia</h1>
+        <div class="encabezado-vista">
+          <h1 id="t-analizar" tabindex="-1">Analizar una noticia</h1>
+          <p>Pega el título y el texto completo. Con 50 palabras o más el resultado es más confiable.</p>
+        </div>
         <form id="form-analisis" class="tarjeta formulario" novalidate>
           <div class="campo">
             <label for="titulo">Título <span class="opcional">(opcional)</span></label>
@@ -173,6 +204,7 @@
             <div class="cat-encabezado">
               <svg class="icono icono-cat" aria-hidden="true"><use id="res-icono" href="#i-verificar"/></svg>
               <div>
+                <span class="eyebrow">Dictamen</span>
                 <p class="cat-etiqueta" id="res-categoria"></p>
                 <p class="cat-detalle"><span id="res-confianza" class="chip"></span> <span id="res-cache" class="chip chip-neutral" hidden></span></p>
               </div>
@@ -228,6 +260,7 @@
       <section class="vista" data-vista="historial" aria-labelledby="t-historial" hidden>
         <h1 id="t-historial" tabindex="-1">Historial</h1>
         <p class="subtitulo">Tus últimas 15 consultas, guardadas solo en este navegador.</p>
+        <p id="historial-nota-ejemplo" class="nota-ejemplo" hidden>Las consultas marcadas como <strong>Ejemplo</strong> son análisis reales del modelo, cargados para mostrar cómo se ve el historial. Puedes quitarlas con "Borrar todo".</p>
         <div class="barra-herramientas">
           <div class="campo campo-en-linea">
             <label for="filtro">Mostrar</label>
@@ -285,7 +318,7 @@
               <path d="M52 76V158H257" marker-end="url(#flecha)"/><path d="M505 158H577" marker-end="url(#flecha)"/>
             </g>
           </svg>
-          <p>Corre por completo en tu navegador con <strong>TensorFlow.js</strong>, dentro de un <strong>Web Worker</strong> para que la página nunca se congele. El modelo pesa alrededor de medio megabyte y se descarga una sola vez.</p>
+          <p>Corre por completo en tu navegador con <strong>TensorFlow.js</strong>, dentro de un <strong>Web Worker</strong> para que la página nunca se congele. Los pesos del modelo ocupan unos 125 KB y se descargan una sola vez.</p>
         </div>
 
         <div class="tarjeta">

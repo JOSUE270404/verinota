@@ -27,7 +27,7 @@ Construir una aplicación web inteligente que integre un modelo de aprendizaje p
 | **Análisis** | Título opcional, texto de la noticia, contador de palabras, ejemplos y estado del modelo |
 | **Inteligencia artificial** | `worker.js` (modelo), `ai-client.js` (mensajes y caché), `decision.js` (categoría final) |
 | **Resultados** | Categoría con color, medidor de probabilidad, nivel de confianza, texto resaltado, indicadores, tiempos y "Copiar resultado" |
-| **Historial** | Últimas 15 consultas en `localStorage`, filtro por categoría, "Ver de nuevo", exportar a JSON y borrar todo |
+| **Historial** | Últimas 15 consultas en `localStorage`, filtro por categoría, "Ver de nuevo", exportar a JSON y borrar todo. La primera vez muestra 5 consultas marcadas como *Ejemplo* (análisis reales del modelo, generados con `node tests/generar-historial-ejemplo.mjs`) |
 | **Acerca de** | Arquitectura, dataset, métricas reales, cómo se explica el resultado y limitaciones |
 
 Tiene diseño responsivo (barra lateral en computadora y pestañas abajo en celular) y modo claro/oscuro.
@@ -76,7 +76,7 @@ La meta del plan era 0.75 en prueba y **no se alcanzó**. El análisis completo 
 
 ## Tecnologías
 
-- HTML, CSS y JavaScript vanilla (ES modules), sin frameworks ni fuentes externas
+- HTML, CSS y JavaScript vanilla (ES modules), sin frameworks; tipografías Bricolage Grotesque, Public Sans e IBM Plex Mono (Google Fonts)
 - TensorFlow.js 4.22 (navegador: CDN dentro de un Web Worker; entrenamiento: `@tensorflow/tfjs` en Node.js)
 - `xlsx` para leer el corpus
 - `node:test` (pruebas unitarias) y `puppeteer-core` (pruebas funcionales en Chrome)

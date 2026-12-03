@@ -389,6 +389,7 @@ function pintarHistorial() {
       el('div', {},
         el('p', { class: 'meta' },
           el('span', { class: 'chip chip-cat' }, icono(ui.icono), CATEGORIAS[e.categoria]?.etiqueta ?? e.categoria),
+          e.ejemplo && el('span', { class: 'chip chip-ejemplo', text: 'Ejemplo' }),
           el('time', { datetime: e.fecha, text: fmtFecha.format(new Date(e.fecha)) })),
         el('p', { class: 'extracto', text: extracto })),
       el('p', { class: 'porcentaje' }, `${Math.round(e.p * 100)} %`, el('small', { text: 'prob. falsa' })),
@@ -396,6 +397,7 @@ function pintarHistorial() {
         el('button', { class: 'boton boton-secundario boton-chico', type: 'button', onclick: () => verDeNuevo(e.id) },
           icono('i-ver'), 'Ver de nuevo')));
   }));
+  $('#historial-nota-ejemplo').hidden = !todas.some((e) => e.ejemplo);
   const vacio = $('#historial-vacio');
   vacio.hidden = lista.length > 0;
   $('#historial-vacio-texto').textContent = todas.length
@@ -498,6 +500,16 @@ function iniciar() {
   window.addEventListener('hashchange', () => navegar());
   navegar({ inicial: true });
   actualizarContador();
+
+  // La primera vez se muestran 5 consultas de ejemplo (análisis reales, marcados como ejemplo).
+  // El archivo solo se descarga en ese caso; "Borrar todo" las quita para siempre.
+  if (historial.sinIniciar()) {
+    import('./historial-ejemplo.js')
+      .then(({ HISTORIAL_EJEMPLO }) => {
+        if (historial.sembrar(HISTORIAL_EJEMPLO) && rutaActual() === 'historial') pintarHistorial();
+      })
+      .catch((err) => console.warn('[VeriNota] No se cargaron los ejemplos del historial:', err));
+  }
 
   // El modelo se carga una sola vez, al abrir la app.
   ia.iniciar();
